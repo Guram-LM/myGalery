@@ -1,0 +1,25 @@
+{
+  "contact": {
+    "title": "Contact Us",
+    "description": "If you have a question or want to collaborate, send us a message or reach us on the platforms below.",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Tbilisi, Agmashenebeli Highway",
+    "form": {
+      "sendMessage": "Send a Message",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send",
+      "success": "Your message has been sent!"
+    },
+    "successDescription": "Thank you for reaching out! We will contact you soon.",
+    "backHome": "Back to Home"
+  },
+  "about": {
+    "title": "About Us",
+    "paragraph1": "This application was built using the Unsplash API. Its goal is to help you easily and quickly find high-quality images. You can discover inspiration for design, blogging, or just daily use.",
+    "paragraph2": "We believe beauty should be accessible to everyone. That’s why Unsplash’s open platform gives you endless possibilities.",
+    "button": "Visit our photo gallery"
+  }
+}
