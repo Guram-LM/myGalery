@@ -3,9 +3,29 @@ import useGaleryInfinitiQuery from "../../components/hook/useGaleryInfinitiQuery
 import Loader from "../loader/Loader"
 import type { GalleryType } from "../../components/interface/Interface"
 import Galerycard from "./Galerycard"
+import { useGlobalState } from "../../zustand/useGlobalState"
+import { useNavigate } from "react-router-dom"
 
 
 const Galery = () => {
+
+    const {scrollY, saveScroll, cachePhoto} = useGlobalState()
+
+      useEffect(() => {
+        window.scrollTo(0, scrollY)
+    }, [scrollY])
+
+    const navigate = useNavigate()
+
+    const navFoto = (poto: GalleryType) => {
+        cachePhoto(poto)
+        saveScroll(window.scrollY)
+        navigate(`foto/${poto.id}`)
+    }
+
+
+
+
     const {data, isLoading, fetchNextPage, isFetchingNextPage, hasNextPage} = useGaleryInfinitiQuery()
 
     useEffect(() => {
@@ -26,10 +46,10 @@ const Galery = () => {
 
     const galeryArrey:GalleryType[] = data?.pages.flat() ?? []
 
-    console.log("ინფინიტი სქროლი", data)
+
     if(isLoading) return <Loader/>
   return (
-    <Galerycard data={galeryArrey}/>
+    <Galerycard data={galeryArrey} navFoto={navFoto} />
   )
 }
 
