@@ -11,9 +11,9 @@ const Galerycard: React.FC<GalerycardProp> = ({ data, navFoto }) => {
   return (
     <div className="p-6 min-h-screen w-full">
       <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 w-full max-w-8xl mx-auto">
-        {data.map((item) => (
+        {data.map((item, index) => (
           <div
-            key={item.id}
+            key={`${item.id}${index}`}
             onClick={() => navFoto(item)}
             className="relative group overflow-hidden rounded-xl cursor-pointer"
           >
