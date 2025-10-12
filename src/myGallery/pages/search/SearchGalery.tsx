@@ -21,7 +21,7 @@ const SearchGalery:React.FC<SearchGaleryProp> = ({gallery, navFN}) => {
               className="relative group overflow-hidden rounded-xl cursor-pointer"
             >
               <img
-                src={item.urls.small}
+                src={item.urls?.small ?? '/placeholder.png'}
                 alt={item.alt_description ?? ''}
                 className="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
               />

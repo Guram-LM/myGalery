@@ -18,8 +18,8 @@ const Galerycard: React.FC<GalerycardProp> = ({ data, navFoto }) => {
             className="relative group overflow-hidden rounded-xl cursor-pointer"
           >
             <img
-              src={item.urls.small}
-              alt={item.alt_description ?? ''}
+              src={item.urls?.small ?? '/placeholder.png'} // თუ urls undefined არის, პლეისჰოლდერი გამოჩნდება
+              alt={item.alt_description ?? 'Untitled'}
               className="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
             />
 
