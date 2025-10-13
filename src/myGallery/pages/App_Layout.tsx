@@ -1,14 +1,13 @@
-import { Outlet } from 'react-router-dom'
-import Header from '../components/header/Header'
-
+import { Outlet } from 'react-router-dom';
+import Header from '../components/header/Header';
 
 const App_Layout = () => {
   return (
     <main>
-        <Header/>
-        <Outlet/>
+      <Header />
+      <Outlet />
     </main>
-  )
-}
+  );
+};
 
-export default App_Layout
+export default App_Layout;

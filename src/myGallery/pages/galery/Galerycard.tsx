@@ -1,53 +1,70 @@
-import React from 'react'
-import type { GalleryType } from '../../components/interface/Interface'
-import { Dovload, Herz } from '../../components/icones/Icones'
+import { Dovload, Herz } from '../../components/icones/Icones';
+import type { GalleryType } from '../../components/interface/Interface';
+import Loader from '../loader/Loader';
 
-interface GalerycardProp {
-  data: GalleryType[]
-  navFoto: (photo: GalleryType) => void
+interface Props {
+  photos: GalleryType[];
+  isLoading: boolean;
+  navigateToDetail: (photos: GalleryType) => void;
 }
 
-const Galerycard: React.FC<GalerycardProp> = ({ data, navFoto }) => {
+const Galerycard = ({ photos, isLoading, navigateToDetail }: Props) => {
   return (
-    <div className="p-6 min-h-screen w-full">
-      <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 w-full max-w-8xl mx-auto">
-        {data.map((item, index) => (
-          <div
-            key={`${item.id}${index}`}
-            onClick={() => navFoto(item)}
-            className="relative group overflow-hidden rounded-xl cursor-pointer"
-          >
-            <img
-              src={item.urls?.small ?? '/placeholder.png'} // თუ urls undefined არის, პლეისჰოლდერი გამოჩნდება
-              alt={item.alt_description ?? 'Untitled'}
-              className="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
+    <div className="p-4">
+      {isLoading && photos.length === 0 && <Loader />}
+      <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+        {photos.map((el, ind) => {
+          return (
+            <div
+              key={`${el.id}-${ind}`}
+              onClick={() => navigateToDetail(el)}
+              className="group relative break-inside-avoid cursor-pointer overflow-hidden rounded-xl shadow-lg
+                         hover:shadow-2xl transition-all duration-300"
+              style={{
+                aspectRatio: `${el.width} / ${el.height}`,
+              }}
+            >
+              <img
+                src={el.urls.small}
+                alt={el.alt_description ?? ''}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
 
-            <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <button
-                className="bg-black/60 text-white px-3 py-1.5 rounded-full hover:bg-teal-500 transition-colors cursor-pointer"
-                onClick={(e) => e.stopPropagation()} 
-              >
-                <Herz />
-              </button>
-              <button
-                className="bg-black/60 text-white text-3xl font-bold px-3 py-3 rounded-full hover:bg-teal-500 transition-colors cursor-pointer"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Dovload/>
-              </button>
-            </div>
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40
+                              opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
 
-            <div className="absolute bottom-0 left-0 right-0 bg-black/70 text-white p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-b-xl">
-              <p className="text-sm font-semibold truncate">
-                {item.alt_description ?? 'Untitled'}
-              </p>
+              <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <button
+                  className="bg-black/60 text-white px-3 py-1.5 rounded-full hover:bg-teal-500 transition-colors cursor-pointer"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Herz />
+                </button>
+                <button
+                  className="bg-black/60 text-white text-3xl font-bold px-3 py-3 rounded-full hover:bg-teal-500 transition-colors cursor-pointer"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Dovload />
+                </button>
+              </div>
+              {el.alt_description && (
+                <div
+                  className="absolute bottom-0 left-0 right-0 p-4
+                                opacity-0 group-hover:opacity-100 transition-all duration-300 transform
+                                translate-y-2 group-hover:translate-y-0"
+                >
+                  <p className="text-white text-sm font-medium line-clamp-2 drop-shadow-lg">
+                    {el.alt_description}
+                  </p>
+                </div>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
-  )
-}
-
-export default Galerycard
+  );
+};
+export default Galerycard;

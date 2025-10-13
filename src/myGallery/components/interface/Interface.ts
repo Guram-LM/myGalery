@@ -77,7 +77,6 @@ export interface Sponsorship {
   tagline?: string;
 }
 
-
 export interface GalleryType {
   id: string;
   slug?: string;

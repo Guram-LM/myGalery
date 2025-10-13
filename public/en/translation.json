@@ -21,5 +21,31 @@
     "paragraph1": "This application was built using the Unsplash API. Its goal is to help you easily and quickly find high-quality images. You can discover inspiration for design, blogging, or just daily use.",
     "paragraph2": "We believe beauty should be accessible to everyone. That’s why Unsplash’s open platform gives you endless possibilities.",
     "button": "Visit our photo gallery"
+  },
+  "search": {
+    "title": "Photo Gallery",
+    "subtitle": "Discover stunning images from around the world"
+  },
+
+  "error": {
+    "404": {
+      "title": "Page Not Found",
+      "description": "The page you are looking for doesn’t exist or has been moved.",
+      "button": "Back to Home"
+    },
+    "500": {
+      "title": "Server Error",
+      "description": "Something went wrong on our side. Please try again later.",
+      "retry": "Try Again",
+      "home": "Back to Home"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "input": {
+    "placeholder": "Search beautiful photos..."
   }
 }

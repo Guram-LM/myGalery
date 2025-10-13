@@ -1,6 +1,6 @@
-import { useTranslation } from "react-i18next";
-import ContactInfo from "./ContactInfo";
-import ContactForm from "./ContactForm";
+import { useTranslation } from 'react-i18next';
+import ContactInfo from './ContactInfo';
+import ContactForm from './ContactForm';
 
 const Contact = () => {
   const { t } = useTranslation();
