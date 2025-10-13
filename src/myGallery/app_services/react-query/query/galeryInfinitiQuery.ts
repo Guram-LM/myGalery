@@ -5,13 +5,15 @@ const galeryInfinitiQuery = async (
   limit: number,
   pageParam: number
 ): Promise<GalleryType[]> => {
-  const result = await $axios.get('/photos', {
-    params: {
-      page: pageParam,
-      per_page: limit,
-    },
-  });
-  return result.data;
+  try {
+    const result = await $axios.get('/photos', {
+      params: { page: pageParam, per_page: limit },
+    });
+    return result.data;
+  } catch (error) {
+    console.log(error);
+    return [];
+  }
 };
 
 export default galeryInfinitiQuery;
