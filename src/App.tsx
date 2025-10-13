@@ -1,12 +1,7 @@
-import AppNavigation from "./myGallery/app_navigation/AppNavigation";
-
+import AppNavigation from './myGallery/app_navigation/AppNavigation';
 
 function App() {
-  
-
-  return (
-    <AppNavigation/>
-  );
+  return <AppNavigation />;
 }
 
 export default App;

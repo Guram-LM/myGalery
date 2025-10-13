@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 interface SearchSuggestionsProps {
   isFocused: boolean;
@@ -6,8 +6,12 @@ interface SearchSuggestionsProps {
   onSelect: (suggestion: string) => void;
 }
 
-const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({ isFocused, searchQuery, onSelect }) => {
-  const categories = ["Nature", "Architecture", "Travel", "Food", "Animals"];
+const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
+  isFocused,
+  searchQuery,
+  onSelect,
+}) => {
+  const categories = ['Nature', 'Architecture', 'Travel', 'Food', 'Animals'];
 
   if (!isFocused || searchQuery) return null;
 

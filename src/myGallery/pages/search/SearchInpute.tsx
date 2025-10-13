@@ -1,14 +1,17 @@
-import React, { useState } from "react";
-import SearchHeader from "./SearchHeader";
-import SearchBar from "./SearchBar";
-import SearchSuggestions from "./SearchSuggestions";
+import React, { useState } from 'react';
+import SearchHeader from './SearchHeader';
+import SearchBar from './SearchBar';
+import SearchSuggestions from './SearchSuggestions';
 
 interface SearchInputeProp {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
 }
 
-const SearchInpute: React.FC<SearchInputeProp> = ({ searchQuery, setSearchQuery }) => {
+const SearchInpute: React.FC<SearchInputeProp> = ({
+  searchQuery,
+  setSearchQuery,
+}) => {
   const [isFocused, setIsFocused] = useState(false);
 
   const handleSuggestionClick = (value: string) => {

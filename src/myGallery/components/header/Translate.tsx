@@ -1,14 +1,14 @@
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import LanguageButton from "./LanguageButton";
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import LanguageButton from './LanguageButton';
 
 const Translate = () => {
   const { i18n } = useTranslation();
   const [open, setOpen] = useState(false);
 
   const languages = [
-    { code: "en", label: "English" },
-    { code: "ka", label: "ქართული" },
+    { code: 'en', label: 'English' },
+    { code: 'ka', label: 'ქართული' },
   ];
 
   const changeLanguage = (lng: string) => {

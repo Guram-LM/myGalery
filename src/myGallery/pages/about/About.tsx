@@ -1,6 +1,5 @@
-import AboutContent from "./AboutContent"
-import BgSlider from "./BgSlider"
-
+import AboutContent from './AboutContent';
+import BgSlider from './BgSlider';
 
 const About = () => {
   return (
@@ -8,7 +7,7 @@ const About = () => {
       <BgSlider />
       <AboutContent />
     </div>
-  )
-}
+  );
+};
 
-export default About
+export default About;
