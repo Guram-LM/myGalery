@@ -5,6 +5,7 @@ import type { GalleryType } from "../../components/interface/Interface"
 import Galerycard from "./Galerycard"
 import { useGlobalState } from "../../zustand/useGlobalState"
 import { useNavigate } from "react-router-dom"
+import ErrorPage from "../erro/ErrorPage"
 
 
 const Galery = () => {
@@ -26,7 +27,7 @@ const Galery = () => {
 
 
 
-    const {data, isLoading, fetchNextPage, isFetchingNextPage, hasNextPage} = useGaleryInfinitiQuery()
+    const {data, isLoading, isError, fetchNextPage, isFetchingNextPage, hasNextPage} = useGaleryInfinitiQuery()
 
     useEffect(() => {
         const nextPag = () => {
@@ -48,6 +49,7 @@ const Galery = () => {
 
 
     if(isLoading) return <Loader/>
+    if(isError) return <ErrorPage/>
   return (
     <Galerycard data={galeryArrey} navFoto={navFoto} />
   )

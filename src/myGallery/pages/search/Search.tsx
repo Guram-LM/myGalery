@@ -8,6 +8,7 @@ import SearchGalery from "./SearchGalery";
 import NotFound from "./NotFound";
 import NextPageBotton from "./NextPageBotton";
 import SearchOad from "./SearchOad";
+import ErrorPage from "../erro/ErrorPage";
 
 const Search = () => {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ const Search = () => {
   const debauns = useDebounc(searchQuery);
 
   
-  const { data, isLoading, isFetching } = useSearshPhoto(debauns, page);
+  const { data, isLoading, isError, isFetching } = useSearshPhoto(debauns, page);
   const galleryPage = data?.results ?? [];
 
   
@@ -58,6 +59,7 @@ const Search = () => {
     navigate(`/foto/${id}`);
   };
 
+  if(isError) return <ErrorPage/>
   return (
     <div className="w-full flex flex-col items-center">
    

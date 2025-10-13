@@ -1,13 +1,13 @@
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
-export default function ErrorPage() {
+const ErrorPage = () => {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-900 text-white px-4">
     
-      <h1 className="text-9xl font-bold text-red-500 mb-6">404</h1>
+      <h1 className="text-9xl font-bold text-red-500 mb-6">500</h1>
 
     
       <p className="text-xl md:text-2xl mb-4 text-center">
@@ -37,3 +37,5 @@ export default function ErrorPage() {
     </div>
   );
 }
+
+export default ErrorPage

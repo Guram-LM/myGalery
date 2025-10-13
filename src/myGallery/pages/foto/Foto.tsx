@@ -5,6 +5,7 @@ import DetailCard from "./DetailCard"
 import Modal from "../../components/modal/Modal"
 import { useEffect, useState } from "react"
 import { useGlobalState } from "../../zustand/useGlobalState"
+import ErrorPage from "../erro/ErrorPage"
 
 
 const Foto = () => {
@@ -18,7 +19,7 @@ const Foto = () => {
     const isCechFoto = id ? getCachedPhoto(id) : undefined
 
 
-    const {data, isLoading } = useGetFoto(id as string, {
+    const {data, isLoading, isError } = useGetFoto(id as string, {
       enabled: !isCechFoto 
     })
 
@@ -37,6 +38,7 @@ const Foto = () => {
 
     
     if(isLoading || !isCechFoto) return <Loader/>
+    if(isError) return <ErrorPage/>
     if (!foto) return <p className="text-center mt-20 text-gray-500">Photo not found</p>
 
   return (
