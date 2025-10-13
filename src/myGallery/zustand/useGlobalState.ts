@@ -10,7 +10,6 @@ interface useGlobalStateType {
   scrollY: number                    
   cachedPhotos: Record<string, GalleryType>
 
- 
   setSearchQuery: (query: string) => void
   resetGallery: (items: GalleryType[]) => void
   appendGallery: (items: GalleryType[]) => void

@@ -5,6 +5,7 @@ import Home from '../pages/home/Home'
 import App_Layout from '../pages/App_Layout'
 import SuccessPage from '../pages/SuccessPage/SuccessPage'
 import Foto from '../pages/foto/Foto'
+import ErrorPage404 from '../pages/erro/ErrorPage404 '
 
 const AppNavigation = () => {
   return (
@@ -16,6 +17,7 @@ const AppNavigation = () => {
             <Route path='foto/:id' element={<Foto/>}/>
         </Route>
           <Route path='/success' element={<SuccessPage/>}/>
+          <Route path="*" element={<ErrorPage404 />} />
     </Routes>
   )
 }
